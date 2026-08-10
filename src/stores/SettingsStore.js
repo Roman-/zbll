@@ -4,7 +4,7 @@ import {defineStore} from 'pinia'
 export const fontsList = ["Roboto Mono", "Courier New", "Ubuntu Mono", "Arial", "Helvetica",
     "sans-serif", "Times", "serif",]
 
-const defaultSettings = {
+export const defaultSettings = {
     pictureView: "top",
     timerUpdate: "seconds",
     timerPrecision: 2,
@@ -16,11 +16,16 @@ const defaultSettings = {
     scrambleAppendix: "None",
 }
 
-const localStorageKey = "zbllTrainerSettings"
+export const settingsStorageKey = "zbllTrainerSettings"
+
+// stored settings may be empty, partial or from an older version, so they only
+// override the defaults instead of replacing them
+export const withDefaults = (stored) =>
+    (typeof stored === "object" && stored !== null) ? {...defaultSettings, ...stored} : {...defaultSettings}
 
 export const useSettingsStore = defineStore('settings', () => {
     const store = reactive(
-        JSON.parse(localStorage.getItem(localStorageKey)) || defaultSettings
+        withDefaults(JSON.parse(localStorage.getItem(settingsStorageKey)))
     )
 
     const resetDefaults = () => {
@@ -30,7 +35,7 @@ export const useSettingsStore = defineStore('settings', () => {
     }
 
     watch(() => store, () => {
-        localStorage.setItem(localStorageKey, JSON.stringify(store))
+        localStorage.setItem(settingsStorageKey, JSON.stringify(store))
     }, {deep: true})
 
     return { resetDefaults, store }

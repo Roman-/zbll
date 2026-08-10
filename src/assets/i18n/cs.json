@@ -60,6 +60,24 @@
       "scramble_appendix": "Příloha ke scramble",
       "timer_start_delay_ms": "Prodleva startu časovače (ms)"
     },
+    "backup": {
+      "backup_title": "Záloha",
+      "export_title": "Export dat",
+      "import_title": "Import dat",
+      "export_btn": "Exportovat",
+      "import_btn": "Importovat",
+      "cancel_btn": "Zrušit",
+      "export_hint": "Ulož svá data do souboru, abys je mohl načíst v jiném prohlížeči nebo na jiné doméně.",
+      "import_hint": "Vyber soubor exportovaný ze ZBLL trenažéru.",
+      "import_warning": "Vybraná data nahradí to, co je uloženo v tomto prohlížeči.",
+      "invalid_file": "Toto není záložní soubor ZBLL trenažéru.",
+      "exported_at": "Exportováno",
+      "total_size": "Celkem",
+      "presets": "Předvolby",
+      "solves": "Řešení",
+      "settings": "Nastavení",
+      "notes": "Poznámky"
+    },
     "timer": {
       "no_scramble": "žádný dostupný scarmble",
       "scramble": "Scarmble:",

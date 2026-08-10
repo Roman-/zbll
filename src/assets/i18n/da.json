@@ -60,6 +60,24 @@
       "scramble_appendix": "Scramble bilag",
       "timer_start_delay_ms": "Timer start forsinkelse (ms)"
     },
+    "backup": {
+      "backup_title": "Sikkerhedskopi",
+      "export_title": "Eksportér data",
+      "import_title": "Importér data",
+      "export_btn": "Eksportér",
+      "import_btn": "Importér",
+      "cancel_btn": "Annullér",
+      "export_hint": "Gem dine data i en fil, så du kan indlæse dem i en anden browser eller på et andet domæne.",
+      "import_hint": "Vælg en fil eksporteret fra ZBLL-træneren.",
+      "import_warning": "De valgte data erstatter det, der er gemt i denne browser.",
+      "invalid_file": "Dette er ikke en sikkerhedskopi fra ZBLL-træneren.",
+      "exported_at": "Eksporteret",
+      "total_size": "I alt",
+      "presets": "Forudindstillinger",
+      "solves": "Løsninger",
+      "settings": "Indstillinger",
+      "notes": "Noter"
+    },
     "timer": {
       "no_scramble": "ingen scramble tilgængelig",
       "scramble": "Scramble:",

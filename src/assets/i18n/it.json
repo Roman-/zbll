@@ -61,6 +61,24 @@
       "scramble_appendix": "Appendice scramble",
       "timer_start_delay_ms": "Ritardo avvio timer (ms)"
     },
+    "backup": {
+      "backup_title": "Backup",
+      "export_title": "Esporta dati",
+      "import_title": "Importa dati",
+      "export_btn": "Esporta",
+      "import_btn": "Importa",
+      "cancel_btn": "Annulla",
+      "export_hint": "Salva i tuoi dati in un file per caricarli in un altro browser o su un altro dominio.",
+      "import_hint": "Scegli un file esportato dal trainer ZBLL.",
+      "import_warning": "I dati selezionati sostituiranno quelli salvati in questo browser.",
+      "invalid_file": "Questo non è un file di backup del trainer ZBLL.",
+      "exported_at": "Esportato",
+      "total_size": "Totale",
+      "presets": "Preimpostazioni",
+      "solves": "Risoluzioni",
+      "settings": "Impostazioni",
+      "notes": "Note"
+    },
     "timer": {
       "no_scramble": "nessuna miscela disponibile",
       "scramble": "Miscela:",

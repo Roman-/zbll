@@ -61,6 +61,24 @@
       "scramble_appendix": "Annexe de mélange",
       "timer_start_delay_ms": "Délai de démarrage du minuteur (ms)"
     },
+    "backup": {
+      "backup_title": "Sauvegarde",
+      "export_title": "Exporter les données",
+      "import_title": "Importer les données",
+      "export_btn": "Exporter",
+      "import_btn": "Importer",
+      "cancel_btn": "Annuler",
+      "export_hint": "Enregistrez vos données dans un fichier pour les charger dans un autre navigateur ou sur un autre domaine.",
+      "import_hint": "Choisissez un fichier exporté depuis le trainer ZBLL.",
+      "import_warning": "Les données sélectionnées remplaceront celles enregistrées dans ce navigateur.",
+      "invalid_file": "Ce n'est pas un fichier de sauvegarde du trainer ZBLL.",
+      "exported_at": "Exporté",
+      "total_size": "Total",
+      "presets": "Préréglages",
+      "solves": "Résolutions",
+      "settings": "Paramètres",
+      "notes": "Notes"
+    },
     "timer": {
       "no_scramble": "aucun mélange disponible",
       "scramble": "Mélange :",

@@ -61,6 +61,24 @@
       "scramble_appendix": "Scramble appendix",
       "timer_start_delay_ms": "Timer start delay (ms)"
     },
+    "backup": {
+      "backup_title": "Backup",
+      "export_title": "Export data",
+      "import_title": "Import data",
+      "export_btn": "Export",
+      "import_btn": "Import",
+      "cancel_btn": "Cancel",
+      "export_hint": "Save your data to a file to load it in another browser or on another domain.",
+      "import_hint": "Choose a file exported from the ZBLL trainer.",
+      "import_warning": "The selected data will replace what is stored in this browser.",
+      "invalid_file": "This is not a ZBLL trainer backup file.",
+      "exported_at": "Exported",
+      "total_size": "Total",
+      "presets": "Presets",
+      "solves": "Solves",
+      "settings": "Settings",
+      "notes": "Notes"
+    },
     "timer": {
       "no_scramble": "no scramble available",
       "scramble": "Scramble:",

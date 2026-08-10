@@ -61,6 +61,24 @@
       "scramble_appendix": "Dodatek do scramble",
       "timer_start_delay_ms": "Opóźnienie startu timera (ms)"
     },
+    "backup": {
+      "backup_title": "Kopia zapasowa",
+      "export_title": "Eksport danych",
+      "import_title": "Import danych",
+      "export_btn": "Eksportuj",
+      "import_btn": "Importuj",
+      "cancel_btn": "Anuluj",
+      "export_hint": "Zapisz swoje dane do pliku, aby wczytać je w innej przeglądarce lub w innej domenie.",
+      "import_hint": "Wybierz plik wyeksportowany z trenażera ZBLL.",
+      "import_warning": "Wybrane dane zastąpią to, co jest zapisane w tej przeglądarce.",
+      "invalid_file": "To nie jest plik kopii zapasowej trenażera ZBLL.",
+      "exported_at": "Wyeksportowano",
+      "total_size": "Razem",
+      "presets": "Ustawienia wstępne",
+      "solves": "Rozwiązania",
+      "settings": "Ustawienia",
+      "notes": "Notatki"
+    },
     "timer": {
       "no_scramble": "brak dostępnych scrambli",
       "scramble": "Scramble:",

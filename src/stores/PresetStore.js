@@ -1,12 +1,19 @@
 import {reactive, watch} from 'vue'
 import {defineStore} from 'pinia'
 
-const localStoreKey = "zbll2_presets_arrays";
+export const presetsStorageKey = "zbll2_presets_arrays";
 export const starredName = "⭐" // do not make it locale-based!
+
+// the starred preset is always present, even when the stored map is empty or missing it
+export const withStarred = (map) => {
+    const result = (typeof map === "object" && map !== null) ? {...map} : {}
+    result[starredName] = result[starredName] ?? []
+    return result
+}
 
 const loadFromLocalStorage = () => {
     // load as map {name -> array}, return as map {name -> Set}
-    const loadedMap = JSON.parse(localStorage.getItem(localStoreKey) ?? `{"${starredName}": []}`)
+    const loadedMap = withStarred(JSON.parse(localStorage.getItem(presetsStorageKey)))
     const result = {}
     for (const name in loadedMap) {
         result[name] = new Set(loadedMap[name])
@@ -19,7 +26,7 @@ const saveToLocalStorage = (map) => {
     for (const name in map) {
         mapToSave[name] = [...map[name]]
     }
-    localStorage.setItem(localStoreKey, JSON.stringify(mapToSave))
+    localStorage.setItem(presetsStorageKey, JSON.stringify(mapToSave))
 }
 
 export const usePresetsStore = defineStore('presets', () => {

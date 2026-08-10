@@ -61,6 +61,24 @@
       "scramble_appendix": "Lampiran acakan",
       "timer_start_delay_ms": "Delay mulai timer (ms)"
     },
+    "backup": {
+      "backup_title": "Cadangan",
+      "export_title": "Ekspor data",
+      "import_title": "Impor data",
+      "export_btn": "Ekspor",
+      "import_btn": "Impor",
+      "cancel_btn": "Batal",
+      "export_hint": "Simpan data anda ke sebuah berkas untuk dimuat di peramban lain atau di domain lain.",
+      "import_hint": "Pilih berkas yang diekspor dari pelatih ZBLL.",
+      "import_warning": "Data yang dipilih akan menggantikan data yang tersimpan di peramban ini.",
+      "invalid_file": "Ini bukan berkas cadangan pelatih ZBLL.",
+      "exported_at": "Diekspor",
+      "total_size": "Total",
+      "presets": "Preset",
+      "solves": "Penyelesaian",
+      "settings": "Pengaturan",
+      "notes": "Catatan"
+    },
     "timer": {
       "no_scramble": "Tidak tersedia acakan",
       "scramble": "Acakan:",

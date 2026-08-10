@@ -2,8 +2,8 @@ import {computed, reactive, watch} from 'vue'
 import { defineStore } from 'pinia'
 import zbll_map_next from "@/assets/zbll_map_next.json"
 
-const localStoreKey = "currentZbllArray";
-const loadedArray = JSON.parse(localStorage.getItem(localStoreKey) || "[]")
+export const selectedStorageKey = "currentZbllArray";
+const loadedArray = JSON.parse(localStorage.getItem(selectedStorageKey) || "[]")
 
 export const useSelectedStore = defineStore('selected', () => {
   const allZbllKeysArray = Object.keys(zbll_map_next)
@@ -63,7 +63,7 @@ export const useSelectedStore = defineStore('selected', () => {
   }
 
   watch(() => store.keys, () => {
-    localStorage.setItem(localStoreKey, JSON.stringify(store.keys))
+    localStorage.setItem(selectedStorageKey, JSON.stringify(store.keys))
   })
 
   return {store, commonScrambleLength, allZbllKeysArray, addOll, addColl, addZbll,

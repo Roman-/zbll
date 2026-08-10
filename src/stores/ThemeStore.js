@@ -14,9 +14,9 @@ import {computed, ref} from 'vue'
 import { defineStore } from 'pinia'
 
 // local storage keys
-const isDarkKey = "zbll_theme.is_dark";
-const darkNameKey = "zbll_theme.dark_name";
-const lightNameKey = "zbll_theme.light_name";
+export const isDarkKey = "zbll_theme.is_dark";
+export const darkNameKey = "zbll_theme.dark_name";
+export const lightNameKey = "zbll_theme.light_name";
 
 // defaults
 const defaultIsDark = false;

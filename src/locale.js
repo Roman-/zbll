@@ -41,14 +41,14 @@ export const supportedLocales = [
     {code: "uk", messages: uk, name: "Українська", emoji: "🇺🇦"},
     {code: "zh", messages: zh, name: "中文", emoji: "🇨🇳"},
 ]
-const localStorageKey = "zbll_locale"
+export const localeStorageKey = "zbll_locale"
 const defaultLocale = 'en';
 export const addTranslationUrl = "https://docs.google.com/forms/d/1rhjD0q8zQRkH6i7QiAmNGEd5W-8tyJoOK-Q2UFQx5Jc/";
 
 const supportedLocalesSet = new Set(supportedLocales.map(locale => locale.code));
 
 const getUserLocale = () => {
-    const localeFromStorage = localStorage.getItem(localStorageKey);
+    const localeFromStorage = localStorage.getItem(localeStorageKey);
     if (supportedLocalesSet.has(localeFromStorage)) {
         return localeFromStorage;
     }
@@ -73,7 +73,7 @@ export const setLocaleAndReload = (code) => {
         console.error("setLocaleAndReload(", code, "). Supported: ", supportedLocales);
         return;
     }
-    localStorage.setItem(localStorageKey, code);
+    localStorage.setItem(localeStorageKey, code);
     location.reload();
 }
 

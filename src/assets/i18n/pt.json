@@ -61,6 +61,24 @@
       "scramble_appendix": "Apêndice do scramble",
       "timer_start_delay_ms": "Atraso no início do temporizador (ms)"
     },
+    "backup": {
+      "backup_title": "Cópia de segurança",
+      "export_title": "Exportar dados",
+      "import_title": "Importar dados",
+      "export_btn": "Exportar",
+      "import_btn": "Importar",
+      "cancel_btn": "Cancelar",
+      "export_hint": "Guarde os seus dados num ficheiro para os carregar noutro navegador ou noutro domínio.",
+      "import_hint": "Escolha um ficheiro exportado do treinador de ZBLL.",
+      "import_warning": "Os dados selecionados vão substituir o que está guardado neste navegador.",
+      "invalid_file": "Este não é um ficheiro de cópia de segurança do treinador de ZBLL.",
+      "exported_at": "Exportado",
+      "total_size": "Total",
+      "presets": "Predefinições",
+      "solves": "Resultados",
+      "settings": "Configurações",
+      "notes": "Notas"
+    },
     "timer": {
       "no_scramble": "nenhum embaralhamento disponível",
       "scramble": "Embaralhamento:",

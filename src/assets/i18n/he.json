@@ -61,6 +61,24 @@
       "scramble_appendix": "נספח ערבוב",
       "timer_start_delay_ms": "השהיית הפעלת הטיימר (מ\"ש)"
     },
+    "backup": {
+      "backup_title": "גיבוי",
+      "export_title": "ייצוא נתונים",
+      "import_title": "ייבוא נתונים",
+      "export_btn": "ייצוא",
+      "import_btn": "ייבוא",
+      "cancel_btn": "ביטול",
+      "export_hint": "שמור את הנתונים שלך לקובץ כדי לטעון אותם בדפדפן אחר או בדומיין אחר.",
+      "import_hint": "בחר קובץ שיוצא ממאמן ה-ZBLL.",
+      "import_warning": "הנתונים שנבחרו יחליפו את מה ששמור בדפדפן הזה.",
+      "invalid_file": "זה אינו קובץ גיבוי של מאמן ה-ZBLL.",
+      "exported_at": "יוצא",
+      "total_size": "סך הכול",
+      "presets": "תבניות",
+      "solves": "פתרונות",
+      "settings": "הגדרות",
+      "notes": "הערות"
+    },
     "timer": {
       "no_scramble": "אין סקרמבל זמין",
       "scramble": "סקרמבל:",

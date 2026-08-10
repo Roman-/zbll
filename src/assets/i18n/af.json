@@ -60,6 +60,24 @@
       "scramble_appendix": "Scramble aanhangsel",
       "timer_start_delay_ms": "Tydopnemer begin vertraging (ms)"
     },
+    "backup": {
+      "backup_title": "Rugsteun",
+      "export_title": "Voer data uit",
+      "import_title": "Voer data in",
+      "export_btn": "Uitvoer",
+      "import_btn": "Invoer",
+      "cancel_btn": "Kanselleer",
+      "export_hint": "Stoor jou data in 'n lêer om dit in 'n ander blaaier of op 'n ander domein te laai.",
+      "import_hint": "Kies 'n lêer wat uit die ZBLL-afrigter uitgevoer is.",
+      "import_warning": "Die gekose data sal vervang wat in hierdie blaaier gestoor is.",
+      "invalid_file": "Hierdie is nie 'n rugsteunlêer van die ZBLL-afrigter nie.",
+      "exported_at": "Uitgevoer",
+      "total_size": "Totaal",
+      "presets": "Voorafstellinge",
+      "solves": "Oplossings",
+      "settings": "Instellings",
+      "notes": "Notas"
+    },
     "timer": {
       "no_scramble": "geen skramble beskikbaar",
       "scramble": "Skramble:",

@@ -4,6 +4,9 @@ import ThemesSelect from "@/components/ThemesSelect.vue";
 import {defaultDarkName, defaultLightName, useThemeStore} from "@/stores/ThemeStore";
 import {useI18n} from 'vue-i18n'
 import {useDisplayStore} from "@/stores/DisplayStore";
+import ExportModal from "@/components/backup/ExportModal.vue";
+import ImportModal from "@/components/backup/ImportModal.vue";
+import {ref} from "vue";
 
 const {t} = useI18n()
 const themes = useThemeStore();
@@ -18,6 +21,9 @@ const onResetBtnClicked = () => {
     themes.setDarkTheme(defaultDarkName)
   }
 }
+
+const showExport = ref(false)
+const showImport = ref(false)
 </script>
 
 <template>
@@ -139,6 +145,21 @@ const onResetBtnClicked = () => {
       </div>
 
     </form>
+
+    <hr>
+
+    <div class="d-flex align-items-center flex-wrap">
+      <span class="flex-grow-1">{{ $t("backup.backup_title") }}</span>
+      <button type="button" class="btn btn-outline-primary ms-2" @click="showExport = true">
+        <i class="bi bi-box-arrow-up me-1"></i>{{ $t("backup.export_btn") }}
+      </button>
+      <button type="button" class="btn btn-outline-primary ms-2" @click="showImport = true">
+        <i class="bi bi-box-arrow-in-down me-1"></i>{{ $t("backup.import_btn") }}
+      </button>
+    </div>
+
+    <ExportModal v-if="showExport" :close-callback="() => showExport = false"/>
+    <ImportModal v-if="showImport" :close-callback="() => showImport = false"/>
   </div>
 </template>
 

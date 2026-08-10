@@ -3,11 +3,12 @@ import {computed, reactive, ref, watch} from "vue";
 import {random_element} from "@/helpers/helpers";
 import {makeScramble} from "@/helpers/scramble_utils"
 
-const statsKey = 'zbll_stats_array';
-const initialStats = JSON.parse(localStorage.getItem(statsKey)) || []
-const storeKey = 'zbll_store';
+// legacy key: stats used to live on their own, now they are part of the session store
+export const legacyStatsKey = 'zbll_stats_array';
+const initialStats = JSON.parse(localStorage.getItem(legacyStatsKey)) || []
+export const sessionStoreKey = 'zbll_store';
 
-const initialStore = JSON.parse(localStorage.getItem(storeKey)) || {
+export const defaultSessionStore = () => ({
     // array of keys selected
     "keys": [],
 
@@ -25,8 +26,11 @@ const initialStore = JSON.parse(localStorage.getItem(storeKey)) || {
     "currentScramble": null,
 
     // array of objects: {i=index, key, scramble, ms}
-    "stats": initialStats,
-}
+    "stats": [],
+})
+
+const initialStore = JSON.parse(localStorage.getItem(sessionStoreKey))
+    || {...defaultSessionStore(), "stats": initialStats}
 
 export const TimerState = Object.freeze({
     NOT_RUNNING: 0,
@@ -149,7 +153,7 @@ export const useSessionStore = defineStore('session', () => {
         observingResult.value = index
     }
 
-    watch(store, () => { localStorage.setItem(storeKey, JSON.stringify(store)) })
+    watch(store, () => { localStorage.setItem(sessionStoreKey, JSON.stringify(store)) })
 
     const startRecap = () => {
         resetKeysCount()

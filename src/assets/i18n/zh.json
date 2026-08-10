@@ -61,6 +61,24 @@
       "scramble_appendix": "打乱附录",
       "timer_start_delay_ms": "计时器启动延迟（毫秒）"
     },
+    "backup": {
+      "backup_title": "备份",
+      "export_title": "导出数据",
+      "import_title": "导入数据",
+      "export_btn": "导出",
+      "import_btn": "导入",
+      "cancel_btn": "取消",
+      "export_hint": "将数据保存为文件，以便在其他浏览器或其他域名下加载。",
+      "import_hint": "选择从 ZBLL 训练器导出的文件。",
+      "import_warning": "所选数据将替换此浏览器中已保存的数据。",
+      "invalid_file": "这不是 ZBLL 训练器的备份文件。",
+      "exported_at": "导出时间",
+      "total_size": "总计",
+      "presets": "预设",
+      "solves": "解法",
+      "settings": "设置",
+      "notes": "笔记"
+    },
     "timer": {
       "no_scramble": "无可用打乱",
       "scramble": "打乱：",

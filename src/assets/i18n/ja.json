@@ -61,6 +61,24 @@
       "scramble_appendix": "スクランブルの付録",
       "timer_start_delay_ms": "タイマー開始遅延（ms）"
     },
+    "backup": {
+      "backup_title": "バックアップ",
+      "export_title": "データのエクスポート",
+      "import_title": "データのインポート",
+      "export_btn": "エクスポート",
+      "import_btn": "インポート",
+      "cancel_btn": "キャンセル",
+      "export_hint": "データをファイルに保存すると、別のブラウザや別のドメインで読み込めます。",
+      "import_hint": "ZBLL トレーナーからエクスポートしたファイルを選んでください。",
+      "import_warning": "選択したデータは、このブラウザに保存されているデータを置き換えます。",
+      "invalid_file": "これは ZBLL トレーナーのバックアップファイルではありません。",
+      "exported_at": "エクスポート日時",
+      "total_size": "合計",
+      "presets": "プリセット",
+      "solves": "解法",
+      "settings": "設定",
+      "notes": "メモ"
+    },
     "timer": {
       "no_scramble": "利用可能なスクランブルはありません",
       "scramble": "スクランブル：",

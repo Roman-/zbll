@@ -61,6 +61,24 @@
       "scramble_appendix": "Scramble toevoeging",
       "timer_start_delay_ms": "Timer start vertraging (ms)"
     },
+    "backup": {
+      "backup_title": "Back-up",
+      "export_title": "Gegevens exporteren",
+      "import_title": "Gegevens importeren",
+      "export_btn": "Exporteren",
+      "import_btn": "Importeren",
+      "cancel_btn": "Annuleren",
+      "export_hint": "Sla je gegevens op in een bestand om ze in een andere browser of op een ander domein te laden.",
+      "import_hint": "Kies een bestand dat uit de ZBLL-trainer is geëxporteerd.",
+      "import_warning": "De geselecteerde gegevens vervangen wat er in deze browser is opgeslagen.",
+      "invalid_file": "Dit is geen back-upbestand van de ZBLL-trainer.",
+      "exported_at": "Geëxporteerd",
+      "total_size": "Totaal",
+      "presets": "Voorinstellingen",
+      "solves": "Oplossingen",
+      "settings": "Instellingen",
+      "notes": "Notities"
+    },
     "timer": {
       "no_scramble": "geen scramble beschikbaar",
       "scramble": "Scramble:",
