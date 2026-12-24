@@ -1,11 +1,11 @@
 <script setup>
-import {computed, onMounted, reactive, ref} from "vue";
-import {Modal} from 'bootstrap'
+import {computed, reactive, ref} from "vue";
+import {useModal} from "@/helpers/modal";
 import {applyBackup, formatBytes, jsonSize, parseBackup, typesInBackup} from "@/helpers/backup";
 
 const props = defineProps(['closeCallback']);
 
-const importModal = ref(null)
+const {modalElement} = useModal(props.closeCallback)
 
 const backup = ref(null)
 const fileError = ref(false)
@@ -17,12 +17,6 @@ const chosenIds = computed(() => availableTypes.value.filter(type => chosen[type
 const exportedAt = computed(() => {
   const date = new Date(backup.value?.exportedAt)
   return isNaN(date) ? null : date.toLocaleString()
-})
-
-onMounted(() => {
-  const modal = new Modal(importModal.value)
-  modal.show()
-  importModal.value.addEventListener('hidden.bs.modal', props.closeCallback)
 })
 
 const onFileChosen = async event => {
@@ -51,7 +45,7 @@ const onImportBtnClicked = () => {
 </script>
 
 <template>
-  <div class="modal" ref="importModal" tabindex="-1">
+  <div class="modal" ref="modalElement" tabindex="-1" :aria-label="$t('backup.import_title')">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">

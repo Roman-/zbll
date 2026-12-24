@@ -1,12 +1,11 @@
 <script setup>
-import {computed, onMounted, reactive, ref} from "vue";
-import {Modal} from 'bootstrap'
+import {computed, reactive} from "vue";
+import {useModal} from "@/helpers/modal";
 import {buildBackup, dataTypes, downloadBackup, formatBytes, jsonSize} from "@/helpers/backup";
 
 const props = defineProps(['closeCallback']);
 
-const exportModal = ref(null)
-let modal = null
+const {modalElement, hide} = useModal(props.closeCallback)
 
 // all data types are exported by default
 const chosen = reactive(Object.fromEntries(dataTypes.map(type => [type.id, true])))
@@ -17,20 +16,14 @@ const sizes = Object.fromEntries(dataTypes.map(type => [type.id, jsonSize(type.c
 const chosenIds = computed(() => dataTypes.filter(type => chosen[type.id]).map(type => type.id))
 const totalSize = computed(() => jsonSize(buildBackup(chosenIds.value)))
 
-onMounted(() => {
-  modal = new Modal(exportModal.value)
-  modal.show()
-  exportModal.value.addEventListener('hidden.bs.modal', props.closeCallback)
-})
-
 const onExportBtnClicked = () => {
   downloadBackup(buildBackup(chosenIds.value))
-  modal.hide()
+  hide()
 }
 </script>
 
 <template>
-  <div class="modal" ref="exportModal" tabindex="-1">
+  <div class="modal" ref="modalElement" tabindex="-1" :aria-label="$t('backup.export_title')">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">

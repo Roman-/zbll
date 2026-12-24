@@ -3,19 +3,20 @@ import MainZbllGrid from "@/components/select_view/MainZbllGrid.vue";
 import SelectSideCard from "@/components/select_view/SelectSideCard.vue";
 import Settings from "@/components/Settings.vue";
 import {useRouter} from "vue-router";
-import {onMounted} from "vue";
+import {onMounted, onUnmounted} from "vue";
+import {isModalOpen} from "@/helpers/modal";
 import {useDisplayStore} from "@/stores/DisplayStore";
 
 const router = useRouter();
 const displayStore = useDisplayStore()
-onMounted(() => {
-  window.addEventListener('keydown', event => {
-    if (event.key === "t" && event.altKey) {
-      event.preventDefault()
-      router.push('timer')
-    }
-  })
-})
+const onGlobalKeyDown = event => {
+  if (!isModalOpen() && event.key === "t" && event.altKey) {
+    event.preventDefault()
+    router.push('timer')
+  }
+}
+onMounted(() => window.addEventListener('keydown', onGlobalKeyDown))
+onUnmounted(() => window.removeEventListener('keydown', onGlobalKeyDown))
 
 </script>
 

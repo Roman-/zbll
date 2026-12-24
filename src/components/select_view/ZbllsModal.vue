@@ -1,6 +1,6 @@
 <script setup>
-import {computed, onMounted, ref} from "vue";
-import {Modal} from 'bootstrap'
+import {computed, ref} from "vue";
+import {useModal} from "@/helpers/modal";
 import {useSelectedStore} from "@/stores/SelectedStore";
 import ZbllCard from "@/components/select_view/ZbllCard.vue";
 import ZbllCaseInfo from "@/components/select_view/ZbllCaseInfo.vue";
@@ -17,14 +17,7 @@ const modalTitle = computed(() => {
 
 const zbllNames = zbllKeys.map(key => key.split(' ')[2])
 
-const zbllsModal = ref(null)
-
-// when the component is mounted (via v-if), show this modal right away and destroy (via callback) on close
-onMounted(() => {
-  const m = new Modal(zbllsModal.value);
-  m.show();
-  zbllsModal.value.addEventListener('hidden.bs.modal', closeCallback)
-})
+const {modalElement} = useModal(closeCallback)
 
 const allBtnClicked = () => {
   selected.removeColl(oll, coll) // remove all cases in case some were selected already
@@ -35,7 +28,7 @@ const inspectingKey = ref(null)
 </script>
 
 <template>
-  <div class="modal" ref="zbllsModal" tabindex="-1">
+  <div class="modal" ref="modalElement" tabindex="-1" :aria-label="modalTitle">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-header">

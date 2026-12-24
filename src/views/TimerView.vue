@@ -15,6 +15,7 @@ import {useSelectedStore} from "@/stores/SelectedStore";
 import {useSettingsStore} from "@/stores/SettingsStore"
 import {usePresetsStore, starredName} from "@/stores/PresetStore";
 import {useDisplayStore} from "@/stores/DisplayStore";
+import {isModalOpen} from "@/helpers/modal";
 
 const router = useRouter();
 const sessionStore = useSessionStore()
@@ -30,6 +31,8 @@ const displayStore = useDisplayStore()
 
 // global key events listener
 const onGlobalKeyDown = event => {
+  if (isModalOpen()) return
+
   const confirmClearSession = () => {
     if (confirm(t("stats_card.are_you_sure_to_clean"))) {
       sessionStore.clearSession()
@@ -86,6 +89,7 @@ const onGlobalKeyDown = event => {
   event.preventDefault()
 }
 const onGlobalKeyUp = (event) => {
+  if (isModalOpen()) return
   if (sessionStore.timerState === TimerState.STOPPING) {
     sessionStore.timerState = TimerState.NOT_RUNNING
   } else if (event.key === " ") {
