@@ -57,9 +57,12 @@
       "dark_theme": "Dark theme",
       "light_theme": "Light theme",
       "show_lang_button": "Show language button",
-      "are_you_sure_to_reset": "Are you sure?",
+      "are_you_sure_to_reset": "Restore the default settings and themes?",
       "scramble_appendix": "Scramble appendix",
       "timer_start_delay_ms": "Timer start delay (ms)"
+    },
+    "modal": {
+      "cancel_btn": "Cancel"
     },
     "backup": {
       "backup_title": "Backup",
@@ -67,7 +70,6 @@
       "import_title": "Import data",
       "export_btn": "Export",
       "import_btn": "Import",
-      "cancel_btn": "Cancel",
       "export_hint": "Save your data to a file to load it in another browser or on another domain.",
       "import_hint": "Choose a file exported from the ZBLL trainer.",
       "import_warning": "The selected data will replace what is stored in this browser.",

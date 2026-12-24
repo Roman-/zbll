@@ -57,9 +57,12 @@
       "dark_theme": "Koyu tema",
       "light_theme": "Açık tema",
       "show_lang_button": "Dil düğmesini göster",
-      "are_you_sure_to_reset": "Emin misiniz?",
+      "are_you_sure_to_reset": "Varsayılan ayarlar ve temalar geri yüklensin mi?",
       "scramble_appendix": "Karıştırma eki",
       "timer_start_delay_ms": "Zamanlayıcı başlangıç gecikmesi (ms)"
+    },
+    "modal": {
+      "cancel_btn": "İptal"
     },
     "backup": {
       "backup_title": "Yedek",
@@ -67,7 +70,6 @@
       "import_title": "Verileri içe aktar",
       "export_btn": "Dışa aktar",
       "import_btn": "İçe aktar",
-      "cancel_btn": "İptal",
       "export_hint": "Verilerini bir dosyaya kaydet, böylece başka bir tarayıcıda veya başka bir alan adında yükleyebilirsin.",
       "import_hint": "ZBLL antrenöründen dışa aktarılmış bir dosya seç.",
       "import_warning": "Seçilen veriler bu tarayıcıda kayıtlı olanların yerini alacak.",

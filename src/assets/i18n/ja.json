@@ -57,9 +57,12 @@
       "dark_theme": "ダークテーマ",
       "light_theme": "ライトテーマ",
       "show_lang_button": "言語ボタンを表示",
-      "are_you_sure_to_reset": "本当にリセットしますか？",
+      "are_you_sure_to_reset": "設定とテーマを初期値に戻しますか？",
       "scramble_appendix": "スクランブルの付録",
       "timer_start_delay_ms": "タイマー開始遅延（ms）"
+    },
+    "modal": {
+      "cancel_btn": "キャンセル"
     },
     "backup": {
       "backup_title": "バックアップ",
@@ -67,7 +70,6 @@
       "import_title": "データのインポート",
       "export_btn": "エクスポート",
       "import_btn": "インポート",
-      "cancel_btn": "キャンセル",
       "export_hint": "データをファイルに保存すると、別のブラウザや別のドメインで読み込めます。",
       "import_hint": "ZBLL トレーナーからエクスポートしたファイルを選んでください。",
       "import_warning": "選択したデータは、このブラウザに保存されているデータを置き換えます。",

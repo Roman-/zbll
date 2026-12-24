@@ -2,28 +2,25 @@
 import {useSettingsStore, fontsList} from "@/stores/SettingsStore";
 import ThemesSelect from "@/components/ThemesSelect.vue";
 import {defaultDarkName, defaultLightName, useThemeStore} from "@/stores/ThemeStore";
-import {useI18n} from 'vue-i18n'
+import ConfirmModal from "@/components/ConfirmModal.vue";
 import {useDisplayStore} from "@/stores/DisplayStore";
 import ExportModal from "@/components/backup/ExportModal.vue";
 import ImportModal from "@/components/backup/ImportModal.vue";
 import {ref} from "vue";
 
-const {t} = useI18n()
 const themes = useThemeStore();
 const settings = useSettingsStore()
 const displayStore = useDisplayStore()
 
-const onResetBtnClicked = () => {
-  if (confirm(t("settings.are_you_sure_to_reset"))) {
-    settings.resetDefaults()
-    displayStore.showSettings = false
-    themes.setLightTheme(defaultLightName)
-    themes.setDarkTheme(defaultDarkName)
-  }
-}
+const activeModal = ref(null)
+const closeModal = () => activeModal.value = null
 
-const showExport = ref(false)
-const showImport = ref(false)
+const resetSettings = () => {
+  settings.resetDefaults()
+  displayStore.showSettings = false
+  themes.setLightTheme(defaultLightName)
+  themes.setDarkTheme(defaultDarkName)
+}
 </script>
 
 <template>
@@ -31,7 +28,7 @@ const showImport = ref(false)
     <div class="d-lg-flex d-block align-items-center mb-3">
       <span class="h2 flex-grow-1">{{ $t("settings.settings_title") }}</span>
       <div class="d-lg-none d-block"><br></div>
-      <button class="mx-2 btn btn-warning" @click="onResetBtnClicked">{{ $t("settings.reset_btn") }}</button>
+      <button class="mx-2 btn btn-warning" @click="activeModal = 'reset'">{{ $t("settings.reset_btn") }}</button>
       <button class="mx-2 btn btn-success" @click="displayStore.showSettings = false">{{ $t("settings.done_btn") }}
       </button>
     </div>
@@ -150,16 +147,21 @@ const showImport = ref(false)
 
     <div class="d-flex align-items-center flex-wrap">
       <span class="flex-grow-1">{{ $t("backup.backup_title") }}</span>
-      <button type="button" class="btn btn-outline-primary ms-2" @click="showExport = true">
+      <button type="button" class="btn btn-outline-primary ms-2" @click="activeModal = 'export'">
         <i class="bi bi-box-arrow-up me-1"></i>{{ $t("backup.export_btn") }}
       </button>
-      <button type="button" class="btn btn-outline-primary ms-2" @click="showImport = true">
+      <button type="button" class="btn btn-outline-primary ms-2" @click="activeModal = 'import'">
         <i class="bi bi-box-arrow-in-down me-1"></i>{{ $t("backup.import_btn") }}
       </button>
     </div>
 
-    <ExportModal v-if="showExport" :close-callback="() => showExport = false"/>
-    <ImportModal v-if="showImport" :close-callback="() => showImport = false"/>
+    <ConfirmModal v-if="activeModal === 'reset'"
+                  :title="$t('settings.settings_title')"
+                  :detail="$t('settings.are_you_sure_to_reset')"
+                  :confirm-label="$t('settings.reset_btn')"
+                  @confirm="resetSettings" @close="closeModal"/>
+    <ExportModal v-else-if="activeModal === 'export'" :close-callback="closeModal"/>
+    <ImportModal v-else-if="activeModal === 'import'" :close-callback="closeModal"/>
   </div>
 </template>
 

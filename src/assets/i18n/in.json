@@ -57,9 +57,12 @@
       "dark_theme": "Tema gelap",
       "light_theme": "Tema terang",
       "show_lang_button": "Tampilkan tombol bahasa",
-      "are_you_sure_to_reset": "Apakah anda yakin?",
+      "are_you_sure_to_reset": "Pulihkan pengaturan dan tema bawaan?",
       "scramble_appendix": "Lampiran acakan",
       "timer_start_delay_ms": "Delay mulai timer (ms)"
+    },
+    "modal": {
+      "cancel_btn": "Batal"
     },
     "backup": {
       "backup_title": "Cadangan",
@@ -67,7 +70,6 @@
       "import_title": "Impor data",
       "export_btn": "Ekspor",
       "import_btn": "Impor",
-      "cancel_btn": "Batal",
       "export_hint": "Simpan data anda ke sebuah berkas untuk dimuat di peramban lain atau di domain lain.",
       "import_hint": "Pilih berkas yang diekspor dari pelatih ZBLL.",
       "import_warning": "Data yang dipilih akan menggantikan data yang tersimpan di peramban ini.",

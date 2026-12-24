@@ -3,20 +3,20 @@ import Scramble from "@/components/timer/Scramble.vue";
 import Timer from "@/components/timer/Timer.vue";
 import ResultCard from "@/components/timer/ResultCard.vue";
 import StatsCard from "@/components/timer/StatsCard.vue";
+import ConfirmModal from "@/components/ConfirmModal.vue";
 import {useI18n} from 'vue-i18n'
-
-const {t} = useI18n()
-
 import {TimerState, useSessionStore} from "@/stores/SessionStore";
 import {useRouter} from "vue-router";
 import Settings from "@/components/Settings.vue";
-import {computed, onMounted, onUnmounted} from "vue";
+import {computed, onMounted, onUnmounted, ref} from "vue";
 import {useSelectedStore} from "@/stores/SelectedStore";
 import {useSettingsStore} from "@/stores/SettingsStore"
 import {usePresetsStore, starredName} from "@/stores/PresetStore";
 import {useDisplayStore} from "@/stores/DisplayStore";
 import {isModalOpen} from "@/helpers/modal";
+import {msToHumanReadable} from "@/helpers/time_formatter";
 
+const {t} = useI18n()
 const router = useRouter();
 const sessionStore = useSessionStore()
 const settings = useSettingsStore()
@@ -29,21 +29,39 @@ const selectStore = useSelectedStore()
 const presets = usePresetsStore()
 const displayStore = useDisplayStore()
 
+const confirmation = ref(null)
+
+const confirmDeleteResult = () => {
+  const index = sessionStore.observingResult
+  const result = sessionStore.stats()[index]
+  if (!timerNotRunning.value || !result) return
+
+  const time = msToHumanReadable(result.ms, settings.store.timerPrecision)
+  confirmation.value = {
+    title: t("result_card.are_you_sure_to_delete"),
+    detail: t("result_card.result_no", index + 1) + " · " + time,
+    confirmLabel: t("result_card.delete_btn"),
+    onConfirm: () => {
+      if (sessionStore.stats()[index] === result) sessionStore.deleteResult(index)
+    }
+  }
+}
+
+const confirmClearSession = () => {
+  const count = sessionStore.stats().length
+  if (!timerNotRunning.value || !count) return
+
+  confirmation.value = {
+    title: t("stats_card.are_you_sure_to_clean"),
+    detail: t("stats_card.n_solves", count),
+    confirmLabel: t("stats_card.clear_btn_hint"),
+    onConfirm: sessionStore.clearSession
+  }
+}
+
 // global key events listener
 const onGlobalKeyDown = event => {
   if (isModalOpen()) return
-
-  const confirmClearSession = () => {
-    if (confirm(t("stats_card.are_you_sure_to_clean"))) {
-      sessionStore.clearSession()
-    }
-  }
-  const deleteSingleResult = () => {
-    if (sessionStore.stats().length > sessionStore.observingResult
-        && confirm(t("result_card.are_you_sure_to_delete"))) {
-      sessionStore.deleteResult(sessionStore.observingResult)
-    }
-  }
 
   if (sessionStore.timerState === TimerState.RUNNING) {
     event.preventDefault()
@@ -69,20 +87,14 @@ const onGlobalKeyDown = event => {
     if (sessionStore.timerState === TimerState.NOT_RUNNING && sessionStore.currentScramble) {
       sessionStore.getTimerReady(settings.store.timerStartDelayMs)
     }
-  } else if (event.key === "Delete") {
-    if (event.shiftKey) {
-      confirmClearSession();
-    } else { // no shift key -  delete single result
-      deleteSingleResult()
-    }
+  } else if ((event.key === "Delete" && event.shiftKey) || (event.key === "d" && event.altKey)) {
+    if (!event.repeat) confirmClearSession()
+  } else if (event.key === "Delete" || (event.key === "z" && (event.altKey || event.ctrlKey))) {
+    if (!event.repeat) confirmDeleteResult()
   } else if (event.key === "t" && event.altKey) {
     router.push('select')
   } else if (event.key === "r" && event.altKey) {
     sessionStore.startRecap()
-  } else if (event.key === "d" && event.altKey) {
-    confirmClearSession();
-  } else if (event.key === "z" && (event.altKey || event.ctrlKey)) {
-    deleteSingleResult()
   } else if (event.key === "s" && event.altKey && result) {
     selectStore.toggleSelected(result.key)
   } else if (event.key === "a" && event.altKey && result) {
@@ -168,7 +180,7 @@ const onTimerTouchEnd = event => {
             <Settings/>
           </div>
           <div v-if="displayStore.showStatistics" class="d-sm-none d-block">
-            <StatsCard/>
+            <StatsCard @clear="confirmClearSession"/>
           </div>
         </div>
 
@@ -176,18 +188,19 @@ const onTimerTouchEnd = event => {
             :class="rightColumnClass">
           <div class="row my-2">
             <div class="col-12">
-              <ResultCard v-if="sessionStore.stats().length > sessionStore.observingResult"/>
+              <ResultCard v-if="sessionStore.stats()[sessionStore.observingResult]" @delete="confirmDeleteResult"/>
             </div>
           </div>
           <div class="row my-2 d-sm-block d-none">
             <div class="col-12">
-              <StatsCard/>
+              <StatsCard @clear="confirmClearSession"/>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <ConfirmModal v-if="confirmation" v-bind="confirmation" @close="confirmation = null"/>
 </template>
 
 <style scoped>

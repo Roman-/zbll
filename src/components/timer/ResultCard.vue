@@ -6,11 +6,11 @@ import {useSelectedStore} from "@/stores/SelectedStore";
 import {useSettingsStore} from "@/stores/SettingsStore";
 import {formatZbllKey} from "@/helpers/helpers";
 import {usePresetsStore, starredName} from "@/stores/PresetStore";
-import { useI18n } from 'vue-i18n'
 import CubePicture from "@/components/timer/CubePicture.vue";
 import SetupAndAlgs from "@/components/timer/SetupAndAlgs.vue";
 import ZbllNote from "@/components/ZbllNote.vue";
-const { t } = useI18n()
+
+defineEmits(['delete'])
 
 const sessionStore = useSessionStore()
 const selectedStore = useSelectedStore()
@@ -23,12 +23,6 @@ const result = computed(() => {
           : {"i": 0, key: "", "scramble": "", "ms": 0}
     }
 )
-
-const onDeleteBtnClicked = () => {
-  if (isValid.value && confirm(t("result_card.are_you_sure_to_delete"))) {
-    sessionStore.deleteResult(sessionStore.observingResult)
-  }
-}
 
 const isSelected = computed(() => selectedStore.isZbllSelected(result.value["key"]))
 const isSelectedCheckboxValue = ref(isSelected.value);
@@ -65,8 +59,9 @@ const starClicked = () => {
                 tabindex="-1" @keydown.space.prevent=""
                 class="btn btn-sm btn-outline-danger mx-1"
                 :title="$t('result_card.delete_btn')"
+                :aria-label="$t('result_card.delete_btn')"
                 :disabled="sessionStore.timerState !== TimerState.NOT_RUNNING"
-                @click="onDeleteBtnClicked">
+                @click="$emit('delete')">
               <i class="bi bi-trash"></i>
             </button>
           </div>

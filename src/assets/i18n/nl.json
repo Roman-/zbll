@@ -57,9 +57,12 @@
       "dark_theme": "Donker thema",
       "light_theme": "Licht thema",
       "show_lang_button": "Toon taalknop",
-      "are_you_sure_to_reset": "Weet je het zeker?",
+      "are_you_sure_to_reset": "De standaardinstellingen en standaardthema’s herstellen?",
       "scramble_appendix": "Scramble toevoeging",
       "timer_start_delay_ms": "Timer start vertraging (ms)"
+    },
+    "modal": {
+      "cancel_btn": "Annuleren"
     },
     "backup": {
       "backup_title": "Back-up",
@@ -67,7 +70,6 @@
       "import_title": "Gegevens importeren",
       "export_btn": "Exporteren",
       "import_btn": "Importeren",
-      "cancel_btn": "Annuleren",
       "export_hint": "Sla je gegevens op in een bestand om ze in een andere browser of op een ander domein te laden.",
       "import_hint": "Kies een bestand dat uit de ZBLL-trainer is geëxporteerd.",
       "import_warning": "De geselecteerde gegevens vervangen wat er in deze browser is opgeslagen.",

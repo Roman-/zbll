@@ -56,9 +56,12 @@
       "dark_theme": "Mørkt tema",
       "light_theme": "Lyst tema",
       "show_lang_button": "Vis sprogknappen",
-      "are_you_sure_to_reset": "Er du sikker?",
+      "are_you_sure_to_reset": "Gendan standardindstillinger og temaer?",
       "scramble_appendix": "Scramble bilag",
       "timer_start_delay_ms": "Timer start forsinkelse (ms)"
+    },
+    "modal": {
+      "cancel_btn": "Annullér"
     },
     "backup": {
       "backup_title": "Sikkerhedskopi",
@@ -66,7 +69,6 @@
       "import_title": "Importér data",
       "export_btn": "Eksportér",
       "import_btn": "Importér",
-      "cancel_btn": "Annullér",
       "export_hint": "Gem dine data i en fil, så du kan indlæse dem i en anden browser eller på et andet domæne.",
       "import_hint": "Vælg en fil eksporteret fra ZBLL-træneren.",
       "import_warning": "De valgte data erstatter det, der er gemt i denne browser.",

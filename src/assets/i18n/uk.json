@@ -41,7 +41,7 @@
     },
     "settings": {
       "settings_title": "Налаштування",
-      "reset_btn": "Скасувати",
+      "reset_btn": "Скинути",
       "done_btn": "Готово",
       "scramble_size": "Розмір скрамбла",
       "timer_size": "Розмір таймера",
@@ -57,9 +57,12 @@
       "dark_theme": "Темна тема",
       "light_theme": "Світла тема",
       "show_lang_button": "Показати кнопку мови",
-      "are_you_sure_to_reset": "Ви впевнені?",
+      "are_you_sure_to_reset": "Відновити стандартні налаштування й теми?",
       "scramble_appendix": "Додаток до скрамблу",
       "timer_start_delay_ms": "Затримка початку таймера (мс)"
+    },
+    "modal": {
+      "cancel_btn": "Скасувати"
     },
     "backup": {
       "backup_title": "Резервна копія",
@@ -67,7 +70,6 @@
       "import_title": "Імпорт даних",
       "export_btn": "Експорт",
       "import_btn": "Імпорт",
-      "cancel_btn": "Скасувати",
       "export_hint": "Збережіть дані у файл, щоб завантажити їх в іншому браузері або на іншому домені.",
       "import_hint": "Виберіть файл, експортований із тренажера ZBLL.",
       "import_warning": "Вибрані дані замінять те, що збережено в цьому браузері.",

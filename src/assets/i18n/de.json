@@ -56,9 +56,12 @@
       "dark_theme": "Dunkles Design",
       "light_theme": "Helles Design",
       "show_lang_button": "Sprachauswahl anzeigen",
-      "are_you_sure_to_reset": "Bist du sicher?",
+      "are_you_sure_to_reset": "Einstellungen und Designs auf die Standardwerte zurücksetzen?",
       "scramble_appendix": "Scramble-Anhang",
       "timer_start_delay_ms": "Timer-Startverzögerung (ms)"
+    },
+    "modal": {
+      "cancel_btn": "Abbrechen"
     },
     "backup": {
       "backup_title": "Sicherung",
@@ -66,7 +69,6 @@
       "import_title": "Daten importieren",
       "export_btn": "Exportieren",
       "import_btn": "Importieren",
-      "cancel_btn": "Abbrechen",
       "export_hint": "Speichere deine Daten in einer Datei, um sie in einem anderen Browser oder auf einer anderen Domain zu laden.",
       "import_hint": "Wähle eine aus dem ZBLL-Trainer exportierte Datei.",
       "import_warning": "Die ausgewählten Daten ersetzen das, was in diesem Browser gespeichert ist.",

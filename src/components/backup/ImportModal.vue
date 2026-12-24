@@ -83,7 +83,7 @@ const onImportBtnClicked = () => {
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {{ $t("backup.cancel_btn") }}
+            {{ $t("modal.cancel_btn") }}
           </button>
           <button
               type="button"

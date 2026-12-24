@@ -57,9 +57,12 @@
       "dark_theme": "Tema scuro",
       "light_theme": "Tema chiaro",
       "show_lang_button": "Mostra pulsante lingua",
-      "are_you_sure_to_reset": "Sei sicuro?",
+      "are_you_sure_to_reset": "Ripristinare le impostazioni e i temi predefiniti?",
       "scramble_appendix": "Appendice scramble",
       "timer_start_delay_ms": "Ritardo avvio timer (ms)"
+    },
+    "modal": {
+      "cancel_btn": "Annulla"
     },
     "backup": {
       "backup_title": "Backup",
@@ -67,7 +70,6 @@
       "import_title": "Importa dati",
       "export_btn": "Esporta",
       "import_btn": "Importa",
-      "cancel_btn": "Annulla",
       "export_hint": "Salva i tuoi dati in un file per caricarli in un altro browser o su un altro dominio.",
       "import_hint": "Scegli un file esportato dal trainer ZBLL.",
       "import_warning": "I dati selezionati sostituiranno quelli salvati in questo browser.",

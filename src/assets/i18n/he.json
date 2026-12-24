@@ -57,9 +57,12 @@
       "dark_theme": "ערכת נושא כהה",
       "light_theme": "ערכת נושא בהירה",
       "show_lang_button": "הצג כפתור שפה",
-      "are_you_sure_to_reset": "האם אתה בטוח?",
+      "are_you_sure_to_reset": "לשחזר את הגדרות ברירת המחדל ואת ערכות הנושא המקוריות?",
       "scramble_appendix": "נספח ערבוב",
       "timer_start_delay_ms": "השהיית הפעלת הטיימר (מ\"ש)"
+    },
+    "modal": {
+      "cancel_btn": "ביטול"
     },
     "backup": {
       "backup_title": "גיבוי",
@@ -67,7 +70,6 @@
       "import_title": "ייבוא נתונים",
       "export_btn": "ייצוא",
       "import_btn": "ייבוא",
-      "cancel_btn": "ביטול",
       "export_hint": "שמור את הנתונים שלך לקובץ כדי לטעון אותם בדפדפן אחר או בדומיין אחר.",
       "import_hint": "בחר קובץ שיוצא ממאמן ה-ZBLL.",
       "import_warning": "הנתונים שנבחרו יחליפו את מה ששמור בדפדפן הזה.",

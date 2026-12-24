@@ -3,18 +3,13 @@ import {TimerState, useSessionStore} from "@/stores/SessionStore";
 import {computed, onMounted, ref, watch} from "vue";
 import {msToHumanReadable} from "@/helpers/time_formatter";
 import {useSettingsStore} from "@/stores/SettingsStore";
-import {useSelectedStore} from "@/stores/SelectedStore";
 import {useI18n} from 'vue-i18n'
+defineEmits(['clear'])
 const {t} = useI18n()
 
 const sessionStore = useSessionStore()
 const settings = useSettingsStore()
 const numResults = computed(() => sessionStore.stats().length)
-const onClearBtnClick = () => {
-  if (confirm(t("stats_card.are_you_sure_to_clean"))) {
-    sessionStore.clearSession()
-  }
-}
 
 const statsContainer = ref(null);
 const scrollStats = () => statsContainer.value && (statsContainer.value.scrollTop = statsContainer.value.scrollHeight)
@@ -40,7 +35,8 @@ const statClicked = i => sessionStore.observingResult = i
             <button
                 class="btn btn-sm btn-outline-danger mx-1"
                 tabindex="-1" @keydown.space.prevent=""
-                @click="onClearBtnClick"
+                @click="$emit('clear')"
+                :disabled="sessionStore.timerState !== TimerState.NOT_RUNNING"
                 :title="t('stats_card.clear_btn_hint') + ' (Shift+Delete)'"
                 v-if="sessionStore.stats().length > 0">
               {{t("stats_card.clear_btn")}}

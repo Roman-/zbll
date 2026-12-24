@@ -47,7 +47,7 @@ const onExportBtnClicked = () => {
         <div class="modal-footer">
           <span class="flex-grow-1">{{ $t("backup.total_size") }}: {{ formatBytes(totalSize) }}</span>
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {{ $t("backup.cancel_btn") }}
+            {{ $t("modal.cancel_btn") }}
           </button>
           <button
               type="button"

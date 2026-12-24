@@ -56,9 +56,12 @@
       "dark_theme": "Donker tema",
       "light_theme": "Ligte tema",
       "show_lang_button": "Wys taalknoppie",
-      "are_you_sure_to_reset": "Is jy seker?",
+      "are_you_sure_to_reset": "Herstel die verstekinstellings en -temas?",
       "scramble_appendix": "Scramble aanhangsel",
       "timer_start_delay_ms": "Tydopnemer begin vertraging (ms)"
+    },
+    "modal": {
+      "cancel_btn": "Kanselleer"
     },
     "backup": {
       "backup_title": "Rugsteun",
@@ -66,7 +69,6 @@
       "import_title": "Voer data in",
       "export_btn": "Uitvoer",
       "import_btn": "Invoer",
-      "cancel_btn": "Kanselleer",
       "export_hint": "Stoor jou data in 'n lêer om dit in 'n ander blaaier of op 'n ander domein te laai.",
       "import_hint": "Kies 'n lêer wat uit die ZBLL-afrigter uitgevoer is.",
       "import_warning": "Die gekose data sal vervang wat in hierdie blaaier gestoor is.",
