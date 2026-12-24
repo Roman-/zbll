@@ -8,8 +8,9 @@ const loadedArray = JSON.parse(localStorage.getItem(selectedStorageKey) || "[]")
 export const useSelectedStore = defineStore('selected', () => {
   const allZbllKeysArray = Object.keys(zbll_map_next)
 
+  // Older versions could save a null entry when Alt+S selected a solve.
   const store = reactive({
-    keys: loadedArray,
+    keys: Array.isArray(loadedArray) ? loadedArray.filter(key => allZbllKeysArray.includes(key)) : [],
   });
 
   const commonScrambleLength = computed(() => {
@@ -56,10 +57,9 @@ export const useSelectedStore = defineStore('selected', () => {
 
   const totalZbllsSelected = () => store.keys.length
 
-  const toggleSelected = result => {
-    if (!result) return
-    const action = isZbllSelected(result.oll, result.coll, result.zbll) ? removeZbll : addZbll
-    action(result.oll, result.coll, result.zbll)
+  const toggleSelected = key => {
+    const action = isZbllSelected(key) ? removeZbll : addZbll
+    action(key)
   }
 
   watch(() => store.keys, () => {

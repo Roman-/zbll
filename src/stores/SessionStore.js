@@ -79,7 +79,9 @@ export const useSessionStore = defineStore('session', () => {
     // returns key
     const setRandomCase = () => {
         if (store.keys.length === 0) {
-            return null;
+            store.currentKey = null
+            store.currentScramble = null
+            return
         }
         if (store.recapMode) {
             if (casesWithZeroCount.value.length === 0) {

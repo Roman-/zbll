@@ -52,15 +52,19 @@ const onGlobalKeyDown = event => {
   } else if (sessionStore.timerState !== TimerState.NOT_RUNNING) {
     return // don't allow actions like "delete time", "list times" etc. when timer's running
   }
+  if (event.target.matches?.('input[type="number"], input[type="text"], textarea, select')) return
+
   // preventDefault() is done at the end
+  const lastIndex = Math.max(0, sessionStore.stats().length - 1)
+  const result = sessionStore.stats()[sessionStore.observingResult]
   if (event.key === "ArrowLeft") {
     sessionStore.observingResult = Math.max(0, sessionStore.observingResult - 1)
   } else if (event.key === "ArrowRight") {
-    sessionStore.observingResult = Math.min(sessionStore.stats().length - 1, sessionStore.observingResult + 1)
+    sessionStore.observingResult = Math.min(lastIndex, sessionStore.observingResult + 1)
   } else if (event.key === "Home") {
     sessionStore.observingResult = 0
   } else if (event.key === "End") {
-    sessionStore.observingResult = sessionStore.stats().length - 1
+    sessionStore.observingResult = lastIndex
   } else if (event.key === " ") {
     if (sessionStore.timerState === TimerState.NOT_RUNNING && sessionStore.currentScramble) {
       sessionStore.getTimerReady(settings.store.timerStartDelayMs)
@@ -79,10 +83,10 @@ const onGlobalKeyDown = event => {
     confirmClearSession();
   } else if (event.key === "z" && (event.altKey || event.ctrlKey)) {
     deleteSingleResult()
-  } else if (event.key === "s" && event.altKey && sessionStore.observingResult < sessionStore.stats().length) {
-    selectStore.toggleSelected(sessionStore.stats()[sessionStore.observingResult])
-  } else if (event.key === "a" && event.altKey && sessionStore.observingResult < sessionStore.stats().length) {
-    presets.toggleAddRemove(starredName, sessionStore.stats()[sessionStore.observingResult].key)
+  } else if (event.key === "s" && event.altKey && result) {
+    selectStore.toggleSelected(result.key)
+  } else if (event.key === "a" && event.altKey && result) {
+    presets.toggleAddRemove(starredName, result.key)
   } else {
     return // do NOT prevent default
   }
