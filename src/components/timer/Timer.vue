@@ -3,22 +3,19 @@ import {TimerState, useSessionStore} from "@/stores/SessionStore";
 import {computed, ref, watchEffect} from "vue";
 import {msToHumanReadable} from "@/helpers/time_formatter";
 import {useSettingsStore} from "@/stores/SettingsStore";
-import { useI18n } from 'vue-i18n'
-const { t } = useI18n()
 
 const sessionStore = useSessionStore()
 const currentTime = ref(Date.now())
 const settings = useSettingsStore()
 
-watchEffect(() => {
+watchEffect(onCleanup => {
   if (sessionStore.timerState === TimerState.RUNNING) {
+    currentTime.value = Date.now()
     const interval = setInterval(() => {
       currentTime.value = Date.now()
     }, 10)
 
-    return () => {
-      clearInterval(interval)
-    }
+    onCleanup(() => clearInterval(interval))
   }
 })
 
