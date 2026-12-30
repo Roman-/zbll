@@ -18,3 +18,7 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## License
+
+The [MIT License](LICENSE) covers the trainer’s original code and all of its scrambles. Third-party materials retain their original licenses.
